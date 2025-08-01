@@ -30,16 +30,19 @@ public class Main {
     }
     public static void findPairHash1(int[] nums, int target)
     {
+        //initializes a empty HashMap
         Map<Integer, Integer> map = new HashMap<>();
-
+        // go through each element
         for (int i = 0; i < nums.length; i++)
         {
+            //check if pair (nums[i],target-num[i]) is real
             if (map.containsKey(target - nums[i]))
             {
                 System.out.printf("Pair found (%d,%d)",
                 nums[map.get(target - nums[i])], nums[i]);
                 return;
             }
+            //store index of current element in the map
             map.put(nums[i],i);
         }
         System.out.println("Not found");
